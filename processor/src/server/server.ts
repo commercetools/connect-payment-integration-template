@@ -1,7 +1,7 @@
 import autoLoad from '@fastify/autoload';
 import cors from '@fastify/cors';
 import fastifyFormBody from '@fastify/formbody';
-import Fastify from 'fastify';
+import Fastify, { LogController } from 'fastify';
 import { randomUUID } from 'node:crypto';
 import { join } from 'path';
 import { config } from '../config/config';
@@ -19,7 +19,7 @@ export const setupFastify = async () => {
       level: config.loggerLevel,
     },
     genReqId: () => randomUUID().toString(),
-    requestIdLogLabel: 'requestId',
+    logController: new LogController({ requestIdLogLabel: 'requestId' }),
     requestIdHeader: 'x-request-id',
   });
 

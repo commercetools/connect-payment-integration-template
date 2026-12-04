@@ -31,7 +31,7 @@
     "@fastify/formbody": "9.0.2",
     "@fastify/http-proxy": "11.6.10",
     "@fastify/request-context": "7.0.5",
-    "@fastify/static": "10.1.12",
+    "@fastify/static": "11.0.0",
     "@fastify/type-provider-typebox": "6.3.0",
     "@sinclair/typebox": "0.34.52",
     "dotenv": "18.0.10",

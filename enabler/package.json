@@ -22,13 +22,13 @@
     "serve": "14.2.8"
   },
   "devDependencies": {
-    "@types/node": "24.19.2",
+    "@types/node": "24.19.4",
     "sass": "1.108.2",
     "ts-node": "10.9.2",
     "typescript": "7.0.2",
     "vite": "8.4.0",
     "vite-plugin-css-injected-by-js": "5.0.3",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "overrides": {
     "compression": "1.8.2"

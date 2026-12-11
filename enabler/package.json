@@ -17,7 +17,7 @@
     "npm": ">=11.0.0"
   },
   "dependencies": {
-    "@commercetools-backend/loggers": "27.17.1",
+    "@commercetools-backend/loggers": "27.18.0",
     "@sinclair/typebox": "0.34.52",
     "serve": "14.2.8"
   },

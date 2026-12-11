@@ -17,7 +17,7 @@
     "npm": ">=11.0.0"
   },
   "dependencies": {
-    "@commercetools-backend/loggers": "27.17.1",
+    "@commercetools-backend/loggers": "27.18.0",
     "@sinclair/typebox": "0.34.52",
     "serve": "14.2.8"
   },
@@ -26,7 +26,7 @@
     "sass": "1.108.2",
     "ts-node": "10.9.2",
     "typescript": "7.0.2",
-    "vite": "8.4.0",
+    "vite": "8.4.1",
     "vite-plugin-css-injected-by-js": "5.0.3",
     "vitest": "5.1.2"
   },

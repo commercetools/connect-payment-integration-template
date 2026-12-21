@@ -14,13 +14,14 @@ This repository provides a [connect](https://docs.commercetools.com/connect) tem
 
 #### 1. commercetools composable commerce API client
 
-Users are expected to create API client responsible for payment management in composable commerce project. Details of the API client are taken as input as environment variables/ configuration for connect such as `CTP_PROJECT_KEY` , `CTP_CLIENT_ID`, `CTP_CLIENT_SECRET`. For details, please read [Deployment Configuration](./README.md#deployment-configuration).
-In addition, please make sure the API client should have enough scope to be able to manage payment. For details, please refer to [Running Application](./processor/README.md#running-application)
+When the connector is deployed, Connect generates the API client the processor uses, with the scopes listed under `inheritAs.apiClient.scopes` in `connect.yaml`, and provides `CTP_PROJECT_KEY`, `CTP_CLIENT_ID`, `CTP_CLIENT_SECRET`, `CTP_SCOPE`, `CTP_AUTH_URL` and `CTP_API_URL` to it at runtime. You do not create that API client yourself.
+
+The API client you use to create the deployment needs the `manage_api_clients` scope, otherwise Connect refuses the deployment with `403 access denied`. To run the processor locally, create an API client with the same scopes, see [Running Application](./processor/README.md#running-application).
 
 #### 2. various URLs from commercetools composable commerce
 
 Various URLs from commercetools platform are required to be configured so that the connect application can handle session and authentication process for endpoints.
-Their values are taken as input as environment variables/ configuration for connect with variable names `CTP_API_URL`, `CTP_AUTH_URL` and `CTP_SESSION_URL`.
+Connect provides `CTP_API_URL` and `CTP_AUTH_URL` together with the generated API client. `CTP_SESSION_URL`, `CTP_CHECKOUT_URL`, `CTP_JWKS_URL` and `CTP_JWT_ISSUER` are part of the deployment configuration.
 
 ## Getting started
 
@@ -81,20 +82,6 @@ deployAs:
     endpoint: /
     configuration:
       standardConfiguration:
-        - key: CTP_PROJECT_KEY
-          description: commercetools project key
-          required: true
-        - key: CTP_CLIENT_ID
-          description: commercetools client ID with manage_payments, manage_orders, view_sessions, view_api_clients & introspect_oauth_tokens scopes
-          required: true
-        - key: CTP_AUTH_URL
-          description: commercetools Auth URL
-          required: true
-          default: https://auth.europe-west1.gcp.commercetools.com
-        - key: CTP_API_URL
-          description: commercetools API URL
-          required: true
-          default: https://api.europe-west1.gcp.commercetools.com
         - key: CTP_SESSION_URL
           description: Session API URL
           required: true
@@ -120,19 +107,25 @@ deployAs:
         - key: STORED_PAYMENT_METHODS_INTERFACE_ACCOUNT
           description: The payment method interface account value used in the commerceotools payment methods.
           required: false
-      securedConfiguration:
-        - key: CTP_CLIENT_SECRET
-          description: commercetools client secret
-          required: true
+
+# Connect generates the API client and provides CTP_PROJECT_KEY, CTP_CLIENT_ID, CTP_CLIENT_SECRET, CTP_SCOPE,
+# CTP_AUTH_URL and CTP_API_URL at runtime. The deploying API client needs the manage_api_clients scope.
+inheritAs:
+  apiClient:
+    scopes:
+      - manage_payments
+      - manage_orders
+      - view_sessions
+      - view_api_clients
+      - introspect_oauth_tokens
+      - manage_types
+      - manage_payment_methods
+      - manage_recurring_payment_jobs
 ```
 
 Here you can see the details about various variables in configuration
 
-- `CTP_PROJECT_KEY`: The key of commercetools composable commerce project.
-- `CTP_CLIENT_ID`: The client ID of your commercetools composable commerce user account. It is used in commercetools client to communicate with commercetools composable commerce via SDK. Expected scopes are: `manage_payments` `manage_orders` `view_sessions` `view_api_clients` `introspect_oauth_tokens` `manage_types` `view_types`.
-- `CTP_CLIENT_SECRET`: The client secret of commercetools composable commerce user account. It is used in commercetools client to communicate with commercetools composable commerce via SDK.
-- `CTP_AUTH_URL`: The URL for authentication in commercetools platform. It is used to generate OAuth 2.0 token which is required in every API call to commercetools composable commerce. The default value is `https://auth.europe-west1.gcp.commercetools.com`. For details, please refer to documentation [here](https://docs.commercetools.com/tutorials/api-tutorial#authentication).
-- `CTP_API_URL`: The URL for commercetools composable commerce API. Default value is `https://api.europe-west1.gcp.commercetools.com`.
+- `CTP_PROJECT_KEY`, `CTP_CLIENT_ID`, `CTP_CLIENT_SECRET`, `CTP_SCOPE`, `CTP_AUTH_URL`, `CTP_API_URL`: provided by Connect at runtime through `inheritAs` in `connect.yaml`. They describe the commercetools project and the API client that Connect generates for the processor, so they are not part of the deployment configuration.
 - `CTP_SESSION_URL`: The URL for session creation in commercetools platform. Connectors relies on the session created to be able to share information between enabler and processor. The default value is `https://session.europe-west1.gcp.commercetools.com`.
 - `CTP_JWKS_URL`: The URL which provides JSON Web Key Set. Default value is `https://mc-api.europe-west1.gcp.commercetools.com/.well-known/jwks.json`
 - `CTP_JWT_ISSUER`: The issuer inside JSON Web Token which is required in JWT validation process. Default value is `https://mc-api.europe-west1.gcp.commercetools.com`
@@ -156,7 +149,7 @@ Currently supported payment-methods for storing:
    1. set `STORED_PAYMENT_METHODS_ENABLED` to `true`. By default it is not enabled.
    2. set `STORED_PAYMENT_METHODS_PAYMENT_INTERFACE` to any string value.
    3. optionally set `STORED_PAYMENT_METHODS_INTERFACE_ACCOUNT` to any string value.
-2. create a new CT API client which the additional scopes of `manage_payment_methods` and `manage_recurring_payment_jobs`, and update the corresponding env values. The connector health check will fail if the feature is enabled but the configured API client is missing either scope.
+2. the API client that Connect generates already has the `manage_payment_methods` and `manage_recurring_payment_jobs` scopes. When running locally, make sure your API client has them too, otherwise the health check fails while the feature is enabled.
 3. ensure that before Checkout is instantiated the `cart.customerId` is set to the correct customer.
 
 #### CT payment-methods and tokens

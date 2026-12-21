@@ -185,6 +185,33 @@ describe('mock-payment.service', () => {
     expect(result?.outcome).toStrictEqual('approved');
   });
 
+  test('refundPayment forwards the refund reason', async () => {
+    const modifyPaymentOpts: ModifyPayment = {
+      paymentId: 'dummy-paymentId',
+      data: {
+        actions: [
+          {
+            action: 'refundPayment',
+            amount: {
+              centAmount: 150000,
+              currencyCode: 'USD',
+            },
+            refundReason: 'Customer request',
+          },
+        ],
+      },
+    };
+    vi.spyOn(DefaultPaymentService.prototype, 'getPayment').mockReturnValue(Promise.resolve(mockGetPaymentResult));
+    vi.spyOn(DefaultPaymentService.prototype, 'updatePayment').mockReturnValue(
+      Promise.resolve(mockUpdatePaymentResult),
+    );
+    const refundSpy = vi.spyOn(paymentService, 'refundPayment');
+
+    await paymentService.modifyPayment(modifyPaymentOpts);
+
+    expect(refundSpy).toHaveBeenCalledWith(expect.objectContaining({ refundReason: 'Customer request' }));
+  });
+
   test('create card payment', async () => {
     const createPaymentOpts: CreatePaymentRequest = {
       data: {

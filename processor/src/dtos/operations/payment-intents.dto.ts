@@ -23,6 +23,7 @@ export const ActionRefundPaymentSchema = Type.Composite([
     amount: AmountSchema,
     merchantReference: Type.Optional(Type.String()),
     transactionId: Type.Optional(Type.String()),
+    refundReason: Type.Optional(Type.String()),
   }),
 ]);
 

@@ -23,6 +23,7 @@ export type RefundPaymentRequest = {
   payment: Payment;
   merchantReference?: string;
   transactionId?: string;
+  refundReason?: string;
 };
 
 export type ReversePaymentRequest = {

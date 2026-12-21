@@ -9,20 +9,6 @@ deployAs:
       preUndeploy: npm install && npm run connector:pre-undeploy
     configuration:
       standardConfiguration:
-        - key: CTP_PROJECT_KEY
-          description: commercetools project key
-          required: true
-        - key: CTP_CLIENT_ID
-          description: commercetools client ID with manage_payments, manage_orders, view_sessions, view_api_clients, introspect_oauth_tokens, manage_types and view_types scopes
-          required: true
-        - key: CTP_AUTH_URL
-          description: commercetools Auth URL
-          required: true
-          default: https://auth.europe-west1.gcp.commercetools.com
-        - key: CTP_API_URL
-          description: commercetools API URL
-          required: true
-          default: https://api.europe-west1.gcp.commercetools.com
         - key: CTP_SESSION_URL
           description: Session API URL
           required: true
@@ -48,7 +34,17 @@ deployAs:
         - key: STORED_PAYMENT_METHODS_INTERFACE_ACCOUNT
           description: The payment method interface account value used in the commerceotools payment methods.
           required: false
-      securedConfiguration:
-        - key: CTP_CLIENT_SECRET
-          description: commercetools client secret
-          required: true
+
+# Connect generates the API client and provides CTP_PROJECT_KEY, CTP_CLIENT_ID, CTP_CLIENT_SECRET, CTP_SCOPE,
+# CTP_AUTH_URL and CTP_API_URL at runtime. The deploying API client needs the manage_api_clients scope.
+inheritAs:
+  apiClient:
+    scopes:
+      - manage_payments
+      - manage_orders
+      - view_sessions
+      - view_api_clients
+      - introspect_oauth_tokens
+      - manage_types
+      - manage_payment_methods
+      - manage_recurring_payment_jobs

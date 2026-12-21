@@ -52,11 +52,16 @@ $ npm run connector:pre-undeploy
 
 Setup correct environment variables: check `processor/src/config/config.ts` for default values.
 
-Make sure commercetools client credential have at least the following permissions:
+When deployed, Connect generates the API client from `inheritAs.apiClient.scopes` in `connect.yaml`. To run the processor locally, create an API client with the same scopes and put its credentials in `.env`:
 
 * `manage_payments`
+* `manage_orders`
 * `view_sessions`
+* `view_api_clients`
 * `introspect_oauth_tokens`
+* `manage_types`
+* `manage_payment_methods`, used by stored payment methods
+* `manage_recurring_payment_jobs`, used to create recurring payment jobs for stored payment methods
 
 ```
 npm run dev

@@ -24,7 +24,7 @@
     "npm": ">=11.0.0"
   },
   "dependencies": {
-    "@commercetools-backend/loggers": "27.19.0",
+    "@commercetools-backend/loggers": "27.20.1",
     "@commercetools/connect-payments-sdk": "1.8.0",
     "@fastify/autoload": "6.6.0",
     "@fastify/cors": "11.4.3",
@@ -42,8 +42,8 @@
     "@eslint/eslintrc": "3.3.7",
     "@eslint/js": "10.0.1",
     "@types/node": "24.19.5",
-    "@typescript-eslint/eslint-plugin": "8.75.0",
-    "@typescript-eslint/parser": "8.75.0",
+    "@typescript-eslint/eslint-plugin": "8.76.0",
+    "@typescript-eslint/parser": "8.76.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-prettier": "5.5.7",
